@@ -17,3 +17,13 @@ class Solution:
                     break
                 
         return n - removed
+         # time complexity = O(n2)
+         #space complexity = O(n)
+
+         # [[1,4],[3,6],[2,8]]
+         #                 i
+         #.                j 
+         # count(removed) = 2 
+         # a = 2 , b = 8
+         # c = 2 , d = 8
+
