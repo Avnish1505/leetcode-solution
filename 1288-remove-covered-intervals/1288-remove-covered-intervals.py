@@ -1,29 +1,21 @@
 class Solution:
     def removeCoveredIntervals(self, intervals: list[list[int]]) -> int:
-        n = len(intervals)
-        removed = 0 
+        intervals.sort(key=lambda x:(x[0], -x[1]))
+        remaining = 0
+        max_end = 0
 
-        for i in range(n):
-            a , b = intervals[i]
-
-            for j in range(n):
-                if i == j:
-                    continue
-
-                c , d = intervals[j]
-                
-                if c <= a and b <= d:
-                    removed += 1
-                    break
-                
-        return n - removed
-         # time complexity = O(n2)
-         #space complexity = O(n)
-
-         # [[1,4],[3,6],[2,8]]
-         #                 i
-         #.                j 
-         # count(removed) = 2 
-         # a = 2 , b = 8
-         # c = 2 , d = 8
-
+        for start , end in intervals:
+            if end > max_end:
+                remaining += 1
+                max_end = end
+            
+        return remaining
+        # time complexity = O(n log n) due to sorting 
+        # space complexity = O(1) using extra space 
+        #  [[1,4],[3,6],[2,8]]
+        # after sort = [[1,4],[2,8],[3,6]]
+        # for now max_ end is = 8
+        # and remaining is = 2 
+        # let's suppose a =         1 ---------- 4 
+        # and next intervals b is =.   2 -------------8  
+        # and c                            3 -------6(it's totally covered)
